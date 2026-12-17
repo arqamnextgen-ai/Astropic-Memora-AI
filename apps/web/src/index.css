@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --canvas-alabaster: #fbfbf9;
+    --navy-oxford: #0f172a;
+    --navy-muted: #334155;
+    --crimson-harvard: #8b0000;
+    --crimson-glow: rgba(139, 0, 0, 0.18);
+    --azure-quantum: #0284c7;
+    --azure-glow: rgba(2, 132, 199, 0.16);
+    --hairline-silk: rgba(15, 23, 42, 0.07);
+    --hairline-hover: rgba(15, 23, 42, 0.16);
+    --glass-header: rgba(251, 251, 249, 0.94);
+    --font-serif: 'Bodoni Moda', Georgia, serif;
+    --font-sans: 'Tenor Sans', 'Inter', -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  body {
+    background-color: var(--canvas-alabaster);
+    color: var(--navy-oxford);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-serif {
+    font-family: var(--font-serif);
+    letter-spacing: -0.02em;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Astropic Editorial Luxury Glassmorphism & Diffusion */
+.glass-panel {
+  background: rgba(251, 251, 249, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--hairline-silk);
+  box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.04);
+}
+
+.glass-panel-dark {
+  background: rgba(15, 23, 42, 0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.radial-editorial-diffusion {
+  background: radial-gradient(circle at 50% 38%, rgba(139, 0, 0, 0.07) 0%, rgba(2, 132, 199, 0.05) 45%, transparent 70%);
+}
+
+.editorial-hairline {
+  border-color: var(--hairline-silk);
+}
+
+/* Custom Keyframe Animations */
+@keyframes floatGentle {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(0.5deg); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.6; filter: blur(20px); }
+  50% { opacity: 0.9; filter: blur(30px); }
+}
+
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(1000%); }
+}
+
+.animate-float {
+  animation: floatGentle 8s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 5s ease-in-out infinite;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #fbfbf9;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(15, 23, 42, 0.2);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--crimson-harvard);
+}
